@@ -1,2 +1,2 @@
 gp_config,n_val,AUROC,AUROC_CI_halfwidth,AUARC,ECE
-"RationalQuadratic(alpha=0.1, length_scale=1) [fixed]",5000,0.8441,0.011,0.8008,0.0838
+"Matern(length_scale=0.5, nu=0.5) [optimized]",5000,0.8442,0.011,0.8008,0.0821

@@ -4,7 +4,7 @@ Step 4: train the GP classifier on the sorted eigenvalues of the answer-similari
 - label of a question: majority vote of its 20 per-answer labels
 - training set: classes balanced by undersampling, then 4000 questions (stratified)
 - features: eigenvalues of the 20x20 similarity matrix (descending), standardised
-- kernel: 10 kernels x {fixed, optimised} hyperparameters, selected by AUROC on an
+- kernel: 9 Matern / RBF kernels x {fixed, optimised} hyperparameters, selected by AUROC on an
   80/20 split of the training set, then refit on all 4000 training questions
 
 Usage:   python GP_training.py
@@ -19,7 +19,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 from sklearn.gaussian_process import GaussianProcessClassifier
-from sklearn.gaussian_process.kernels import RBF, Matern, RationalQuadratic
+from sklearn.gaussian_process.kernels import RBF, Matern
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -41,7 +41,6 @@ KERNELS = [
     RBF(length_scale=0.5),
     RBF(length_scale=1.0),
     RBF(length_scale=2.0),
-    RationalQuadratic(length_scale=1.0, alpha=0.1),
 ]
 OPTIMIZERS = {"fixed": None, "optimized": "fmin_l_bfgs_b"}
 

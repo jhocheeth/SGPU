@@ -61,8 +61,8 @@ evaluation does not reward reproducing the training judge's own decisions
 ## GP training
 
 The training questions are class-balanced by undersampling and 4000 of them
-are kept. The features are standardised. The kernel (10 Matern / RBF /
-RationalQuadratic candidates, each with fixed or optimised hyperparameters) is
+are kept. The features are standardised. The kernel (9 Matern / RBF candidates, each
+with fixed or optimised hyperparameters) is
 chosen by AUROC on an 80/20 split of the training set (`results/kernel_sweep.csv`),
 then refit on all 4000 questions.
 
@@ -70,7 +70,7 @@ then refit on all 4000 questions.
 
 | AUROC | 95% CI | AUARC | ECE |
 |---|---|---|---|
-| 0.841 | ± 0.011 | 0.800 | 0.086 |
+| 0.844 | ± 0.011 | 0.801 | 0.082 |
 
 `GP_training.py` trains the GP deterministically (seed 42) and reproduces these numbers.
 
