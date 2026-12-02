@@ -1,5 +1,12 @@
 # GP uncertainty estimation from answer-similarity eigenvalues
 
+This repository reproduces SGPU (Semantic Gaussian Process Uncertainty), the
+method introduced in [Improving Semantic Uncertainty Quantification in LVLMs
+with Semantic Gaussian Processes](https://arxiv.org/abs/2512.14177), published
+in the main conference proceedings of AAAI 2027, and shows
+how to run the full pipeline on one example setting: Qwen2.5-VL-3B-Instruct on
+OK-VQA.
+
 For each OK-VQA question, Qwen2.5-VL-3B-Instruct is sampled 20 times. The 20 answers are embedded with
 the sentence encoder all-MiniLM-L6-v2. The sorted eigenvalues of their
 cosine-similarity matrix are the features of a Gaussian-process classifier,
