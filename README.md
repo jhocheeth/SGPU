@@ -72,7 +72,6 @@ then refit on all 4000 questions.
 |---|---|---|---|
 | 0.844 | ± 0.011 | 0.801 | 0.082 |
 
-`GP_training.py` trains the GP deterministically (seed 42) and reproduces these numbers.
 
 ## Reproducibility notes
 
